@@ -240,8 +240,13 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">Beranda Keuangan</h2>
-              <p id="page-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Pantau saldo, arus kas, dan anggaran pribadi Anda secara rapi</p>
+              <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate leading-tight">Beranda Keuangan</h2>
+              <p id="page-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 hidden lg:block">Pantau saldo, arus kas, dan anggaran pribadi Anda secara rapi</p>
+              <!-- Indikator Status Koneksi Khusus Mobile & Tablet -->
+              <button type="button" id="env-status-mobile" onclick="switchTab('appsscript')" class="lg:hidden flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 leading-tight mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <span>Mode Lokal</span>
+              </button>
             </div>
           </div>
 
@@ -267,7 +272,7 @@
             <!-- Toggle Tema (Mobile) -->
             <button onclick="toggleTheme()" title="Ganti tema" class="lg:hidden p-2 rounded-xl bg-white dark:bg-[#141E1B] border border-slate-200/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 transition">
               <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-              <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+              <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
             </button>
 
             <!-- Refresh Data -->
@@ -532,7 +537,7 @@
                 </span>
                 <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-2">Hubungkan DOI'KU ke Google Sheets</h3>
                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-                  Aplikasi ini mendukung <strong>3 mode</strong>: penyimpanan lokal browser, Web App native Google Apps Script, serta hosting di <strong>Vercel</strong> yang terhubung ke Google Sheets melalui API <code>doPost()</code> atau Serverless Proxy <code>/api/doiku</code>.
+                  Supaya <strong>otomatis terhubung di semua HP &amp; browser</strong> tanpa menekan <em>Tes &amp; Hubungkan</em> per perangkat, gunakan <strong>Proxy Vercel (<code>api/doiku.js</code>)</strong> dengan Environment Variables (otomatis terdeteksi!) atau isi <code>DEFAULT_API_CONFIG</code> di dalam <code>index.html</code> (khusus repo privat).
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
@@ -561,23 +566,23 @@
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
                 <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center mb-2.5">3</span>
-                <h4 class="text-xs font-bold text-slate-900 dark:text-white">Upload ke Vercel</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Upload <code>index.html</code> (huruf kecil semua) ke repo GitHub/Vercel dengan preset <strong>Other</strong>. Tambah <code>api/doiku.js</code> jika memakai mode proxy.</p>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white">Tambah api/doiku.js</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Simpan file <code>index.html</code> di root dan <code>api/doiku.js</code> di folder <code>api/</code> repo GitHub/Vercel Anda (preset <strong>Other</strong>).</p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
                 <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center mb-2.5">4</span>
-                <h4 class="text-xs font-bold text-slate-900 dark:text-white">Hubungkan di Bawah</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Masukkan URL <code>/exec</code> dan <code>API_TOKEN</code> pada panel koneksi di bawah, lalu klik <strong>Tes &amp; Hubungkan</strong>.</p>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white">Atur Env Vercel</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Isi <code>APPS_SCRIPT_URL</code>, <code>API_TOKEN</code>, &amp; disarankan <code>DOIKU_PIN</code> di Vercel, lalu <strong>Redeploy</strong>. Semua HP langsung terhubung!</p>
               </div>
             </div>
           </div>
 
-          <!-- Form Koneksi API (Khusus Hosting Vercel / Browser Eksternal) -->
+          <!-- Form Koneksi API (Manual Override per Perangkat) -->
           <div id="vercel-api-card" class="bg-white dark:bg-[#141E1B] rounded-3xl p-5 sm:p-6 border border-slate-200/70 dark:border-slate-800 shadow-card space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Koneksi Google Sheets dari Vercel</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kredensial hanya disimpan di perangkat ini (<code>localStorage</code>) dan tidak ditanam di file HTML.</p>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Koneksi Manual per Perangkat (Opsional)</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tidak perlu diisi bila <code>api/doiku.js</code> (otomatis terdeteksi) atau <code>DEFAULT_API_CONFIG</code> sudah aktif.</p>
               </div>
               <span id="api-conn-label" class="text-[11px] font-bold text-amber-600 dark:text-amber-400">Belum terhubung</span>
             </div>
@@ -595,13 +600,13 @@
                 <input type="radio" name="api-mode" value="proxy" onchange="updateApiModeUI()" class="peer sr-only" />
                 <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 peer-checked:border-brand-500 peer-checked:bg-brand-50/70 dark:peer-checked:bg-brand-950/40 transition">
                   <p class="text-xs font-bold text-slate-900 dark:text-white">Via Proxy Vercel (<code>/api/doiku</code>)</p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Lebih aman — sembunyikan URL &amp; token di server</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Otomatis aktif di semua HP &amp; sembunyikan token</p>
                 </div>
               </label>
             </div>
 
             <div id="api-proxy-info" class="hidden p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 text-[11px] text-blue-800 dark:text-blue-200 leading-relaxed">
-              Letakkan file <code>api/doiku.js</code> di repository Vercel Anda, lalu tambahkan Environment Variables: <strong><code>APPS_SCRIPT_URL</code></strong>, <strong><code>API_TOKEN</code></strong>, dan opsional <strong><code>DOIKU_PIN</code></strong> di menu <em>Settings &gt; Environment Variables</em> pada dashboard Vercel, kemudian lakukan <strong>Redeploy</strong>.
+              Letakkan file <code>api/doiku.js</code> di repository Vercel Anda, lalu tambahkan Environment Variables: <strong><code>APPS_SCRIPT_URL</code></strong>, <strong><code>API_TOKEN</code></strong>, dan sangat disarankan <strong><code>DOIKU_PIN</code></strong> di menu <em>Settings &gt; Environment Variables</em> pada dashboard Vercel, kemudian lakukan <strong>Redeploy</strong>.
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -647,7 +652,7 @@
             <pre id="codegs-display" class="p-5 text-[11.5px] leading-relaxed font-mono text-emerald-100/90 overflow-x-auto max-h-[380px] overflow-y-auto"></pre>
           </div>
 
-          <!-- Blok Kode Proxy Vercel Opsional (api/doiku.js) -->
+          <!-- Blok Kode Proxy Vercel (api/doiku.js) -->
           <div class="bg-[#0F172A] rounded-3xl border border-slate-800 overflow-hidden shadow-card">
             <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900/90 border-b border-slate-800 gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -656,7 +661,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
                 </span>
-                <span class="text-xs font-mono font-medium text-slate-300 ml-2 truncate">api/doiku.js — Serverless Proxy Vercel (Opsional)</span>
+                <span class="text-xs font-mono font-medium text-slate-300 ml-2 truncate">api/doiku.js — Serverless Proxy Vercel (Auto-Connect Multi-Perangkat)</span>
               </div>
               <button onclick="copyProxyJs()" id="copy-proxyjs-btn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold flex items-center gap-1.5 transition shrink-0">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -704,7 +709,7 @@
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
         <span>Riwayat</span>
       </button>
-      <!-- Center Floating Action Button (menggunakan ukuran standar Tailwind w-14 h-14) -->
+      <!-- Center Floating Action Button -->
       <button onclick="openTransactionModal()" aria-label="Catat transaksi baru" class="-mt-7 w-14 h-14 flex items-center justify-center rounded-2xl bg-brand-600 hover:bg-brand-700 text-white shadow-hero active:scale-95 transition">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
@@ -901,6 +906,44 @@
     </div>
   </div>
 
+  <!-- ========================================= -->
+  <!-- MODAL 5: BUKA KUNCI PIN PROXY VERCEL      -->
+  <!-- ========================================= -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#141E1B] w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl animate-modal">
+      <div class="w-12 h-12 rounded-2xl hero-gradient text-white flex items-center justify-center mb-4 shadow-md">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">Masukkan PIN DOI'KU</h4>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+        Server proxy Vercel terdeteksi dan dilindungi oleh <code>DOIKU_PIN</code>. Masukkan PIN untuk langsung mengakses Google Sheets Anda.
+      </p>
+      <form id="pin-form" onsubmit="handlePinUnlock(event)" class="mt-4 space-y-3.5">
+        <div>
+          <div class="relative">
+            <input type="password" id="pin-unlock-input" autocomplete="current-password" placeholder="Masukkan PIN akses..." class="w-full pl-4 pr-16 py-3 text-base font-bold tracking-widest rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
+            <button type="button" onclick="togglePinUnlockVisibility()" id="pin-unlock-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500 hover:text-brand-600 px-1.5 py-1">Lihat</button>
+          </div>
+          <p id="pin-error-msg" class="hidden text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1.5"></p>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="pin-remember-check" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+          <span>Ingat PIN di perangkat ini</span>
+        </label>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <button type="submit" id="pin-submit-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition active:scale-[0.98]">
+            Buka &amp; Sinkronkan
+          </button>
+          <button type="button" onclick="cancelPinModal()" class="w-full py-2.5 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Gunakan Mode Lokal Saja
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Template Kode Backend Google Apps Script (Selaras penuh dengan Code.gs Siap Vercel) -->
   <script type="text/plain" id="codegs-template">/**
  * ============================================================
@@ -921,8 +964,8 @@
  * 5. Pilih jenis: Aplikasi web (Web app)
  *    - Jalankan sebagai (Execute as): Saya (Me)
  *    - Yang memiliki akses (Who has access): Siapa saja (Anyone)
- * 6. Salin URL Web App (berakhiran /exec) lalu masukkan di menu
- *    "Setup & Vercel" pada aplikasi DOI'KU Anda (atau di env Vercel).
+ * 6. Salin URL Web App (berakhiran /exec) lalu masukkan di Vercel
+ *    Environment Variables (APPS_SCRIPT_URL) atau di menu "Setup & Vercel".
  */
 
 const SHEET_TRANSACTIONS = 'Transaksi';
@@ -1304,24 +1347,27 @@ function deleteBudget(kategori) {
   }
 }</script>
 
-  <!-- Template Opsional Serverless Proxy Vercel (api/doiku.js) -->
+  <!-- Template Serverless Proxy Vercel (api/doiku.js) -->
   <script type="text/plain" id="vercel-proxy-template">/**
  * ============================================================
  * DOI'KU — Vercel Serverless Function Proxy (api/doiku.js)
  * ============================================================
- * Opsional: Letakkan file ini di folder /api/doiku.js pada repo
- * Vercel Anda agar URL Apps Script & API_TOKEN tidak terekspos
- * di sisi browser pengguna.
+ * Letakkan file ini di folder /api/doiku.js pada repo Vercel
+ * Anda agar:
+ * 1. Semua HP & browser otomatis terhubung ke Google Sheets
+ *    tanpa menekan "Tes & Hubungkan" di tiap perangkat.
+ * 2. URL Apps Script & API_TOKEN tetap tersembunyi di server.
  *
- * Environment Variables wajib di Vercel Dashboard:
+ * Environment Variables di Vercel Dashboard:
  * - APPS_SCRIPT_URL : URL Web App (/exec) dari Google Apps Script
  * - API_TOKEN       : Token rahasia yang sama dengan di Code.gs
- *
- * Opsional:
- * - DOIKU_PIN       : PIN masuk agar endpoint tidak bisa diakses publik
+ * - DOIKU_PIN       : (Sangat disarankan) PIN masuk aplikasi
  */
 
 module.exports = async function handler(req, res) {
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Gunakan metode POST.' });
   }
@@ -1343,7 +1389,11 @@ module.exports = async function handler(req, res) {
       : (req.body || {});
 
     if (accessPin && String(body.pin || '') !== String(accessPin)) {
-      return res.status(401).json({ ok: false, error: 'PIN akses salah.' });
+      return res.status(401).json({
+        ok: false,
+        needPin: true,
+        error: 'PIN akses salah atau diperlukan.'
+      });
     }
 
     const upstream = await fetch(scriptUrl, {
@@ -1383,14 +1433,29 @@ module.exports = async function handler(req, res) {
   <!-- ========================================= -->
   <script>
     /**
-     * Deteksi Lingkungan Runtime (3 Mode):
-     * 1. Google Apps Script Web App -> google.script.run
-     * 2. Vercel / Browser Eksternal dengan API terhubung -> fetch() ke /exec atau /api/doiku
-     * 3. Mode Lokal (Demo / Pratinjau) -> localStorage otomatis
+     * ============================================================
+     * KONFIGURASI DEFAULT MULTI-PERANGKAT (Ubah hanya jika perlu)
+     * ============================================================
+     * Pilihan mode:
+     * - 'auto'   : (DISARANKAN) Otomatis terhubung ke /api/doiku
+     *              jika file api/doiku.js sudah dipasang di Vercel.
+     *              Jika tidak ditemukan, otomatis pakai Mode Lokal.
+     * - 'proxy'  : Selalu gunakan /api/doiku di semua perangkat.
+     * - 'direct' : Selalu langsung ke URL /exec di bawah di semua
+     *              perangkat (PERINGATAN: JANGAN dipakai bila repo
+     *              GitHub atau link Vercel bersifat publik!).
+     * - 'local'  : Paksa Mode Lokal kecuali dihubungkan manual.
      */
+    const DEFAULT_API_CONFIG = {
+      mode: 'auto',
+      url: '',   // Isi URL /exec HANYA jika mode: 'direct'
+      token: ''  // Isi API_TOKEN HANYA jika mode: 'direct'
+    };
+
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const STORAGE_KEY = 'doiku_app_state_v1';
     const API_CONFIG_KEY = 'doiku_vercel_api_v1';
+    const MANUAL_LOCAL_KEY = 'doiku_manual_local_v1';
     const THEME_KEY = 'doiku_theme_pref';
     const PRIVACY_KEY = 'doiku_privacy_mask';
 
@@ -1475,7 +1540,6 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // Mencegah injection HTML pada string input pengguna
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -1485,7 +1549,6 @@ module.exports = async function handler(req, res) {
         .replace(/'/g, '&#39;');
     }
 
-    // Escaping aman untuk argumen string di dalam atribut onclick="..."
     function escapeJsAttr(str) {
       const escapedJs = String(str == null ? '' : str)
         .replace(/\\/g, '\\\\')
@@ -1495,7 +1558,6 @@ module.exports = async function handler(req, res) {
       return escapeHtml(escapedJs);
     }
 
-    // Menormalisasi struktur state dari server/localStorage agar UI selalu aman
     function normalizeState(data) {
       if (!data || typeof data !== 'object') {
         return { transactions: [], wallets: [], budgets: [] };
@@ -1517,7 +1579,6 @@ module.exports = async function handler(req, res) {
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    // Menghitung offset YYYY-MM tanpa pergeseran timezone
     function offsetYearMonth(ym, delta) {
       const [y, m] = ym.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
@@ -1635,7 +1696,6 @@ module.exports = async function handler(req, res) {
       const now = new Date();
       const maxDay = Math.min(now.getDate(), 26);
 
-      // Membuat histori 6 bulan terakhir agar grafik tren langsung hidup
       for (let back = 5; back >= 0; back--) {
         const ym = offsetYearMonth(getCurrentYearMonth(), -back);
         const dayClamp = d => `${ym}-${String(back === 0 ? Math.min(d, maxDay) : d).padStart(2, '0')}`;
@@ -1668,10 +1728,24 @@ module.exports = async function handler(req, res) {
       safeStorageSet(STORAGE_KEY, JSON.stringify(appState));
     }
 
+    function loadLocalState() {
+      const saved = safeStorageGet(STORAGE_KEY);
+      if (saved) {
+        try {
+          appState = normalizeState(JSON.parse(saved));
+          return;
+        } catch (err) {
+          // fallback generateDemoData
+        }
+      }
+      appState = generateDemoData();
+      persistLocal();
+    }
+
     /* ============================================================
-       ADAPTER DATA LAYER (GAS Native / Vercel API / LocalStorage)
+       ADAPTER DATA LAYER (GAS Native / Auto-Proxy / Default / Local)
        ============================================================ */
-    function loadApiConfig() {
+    function loadSavedApiConfig() {
       const raw = safeStorageGet(API_CONFIG_KEY);
       if (!raw) return null;
       try {
@@ -1685,6 +1759,17 @@ module.exports = async function handler(req, res) {
       return null;
     }
 
+    function getDefaultDirectConfig() {
+      if (DEFAULT_API_CONFIG && DEFAULT_API_CONFIG.mode === 'direct') {
+        const url = String(DEFAULT_API_CONFIG.url || '').trim();
+        const token = String(DEFAULT_API_CONFIG.token || '').trim();
+        if (url && token) {
+          return { mode: 'direct', url, token, sourceLabel: 'Konfigurasi index.html' };
+        }
+      }
+      return null;
+    }
+
     function isApiConnected() {
       if (IS_GAS || !apiConfig) return false;
       if (apiConfig.mode === 'proxy') return true;
@@ -1693,6 +1778,15 @@ module.exports = async function handler(req, res) {
 
     function isRemoteMode() {
       return IS_GAS || isApiConnected();
+    }
+
+    function canProbeProxy() {
+      try {
+        return (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+          && Boolean(window.location.hostname);
+      } catch (err) {
+        return false;
+      }
     }
 
     function callGAS(fnName, payload) {
@@ -1712,7 +1806,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Pemanggilan API HTTP untuk mode Vercel (langsung ke /exec atau via proxy /api/doiku)
     async function callApiRequest(cfg, fnName, payload) {
       const isProxy = cfg.mode === 'proxy';
       const endpoint = isProxy ? '/api/doiku' : cfg.url;
@@ -1736,7 +1829,6 @@ module.exports = async function handler(req, res) {
       try {
         res = await fetch(endpoint, {
           method: 'POST',
-          // Wajib text/plain untuk direct Apps Script agar tidak memicu CORS preflight OPTIONS
           headers: isProxy
             ? { 'Content-Type': 'application/json' }
             : { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1744,13 +1836,17 @@ module.exports = async function handler(req, res) {
           redirect: 'follow'
         });
       } catch (err) {
-        throw new Error(isProxy
+        const netErr = new Error(isProxy
           ? 'Gagal menghubungi /api/doiku. Periksa jaringan atau deployment Vercel.'
           : 'Gagal terhubung (CORS / jaringan). Pastikan halaman dibuka via https:// (Vercel), URL berakhiran /exec, dan akses Web App diatur ke "Siapa saja" (Anyone).');
+        netErr.status = 0;
+        throw netErr;
       }
 
       if (res.status === 404 && isProxy) {
-        throw new Error('Endpoint /api/doiku belum ditemukan. Tambahkan file api/doiku.js di repo Vercel atau pilih mode Langsung.');
+        const e404 = new Error('Endpoint /api/doiku belum ditemukan. Tambahkan file api/doiku.js di repo Vercel atau pilih mode Langsung.');
+        e404.status = 404;
+        throw e404;
       }
 
       const text = await res.text();
@@ -1758,11 +1854,17 @@ module.exports = async function handler(req, res) {
       try {
         json = JSON.parse(text);
       } catch (err) {
-        throw new Error('Respons server bukan JSON. Pastikan URL Web App berakhiran /exec dan akses diatur ke "Siapa saja" (Anyone).');
+        const parseErr = new Error('Respons server bukan JSON. Pastikan URL Web App berakhiran /exec dan akses diatur ke "Siapa saja" (Anyone).');
+        parseErr.status = res.status;
+        parseErr.nonJson = true;
+        throw parseErr;
       }
 
       if (!res.ok || !json.ok) {
-        throw new Error(json.error || `Gagal mengakses API (status ${res.status})`);
+        const apiErr = new Error(json.error || `Gagal mengakses API (status ${res.status})`);
+        apiErr.status = res.status;
+        apiErr.needPin = Boolean(json.needPin || res.status === 401);
+        throw apiErr;
       }
       return json.data;
     }
@@ -1773,11 +1875,116 @@ module.exports = async function handler(req, res) {
       throw new Error('Tidak ada koneksi Google Sheets aktif');
     }
 
+    function openPinModal(message = '') {
+      const errEl = document.getElementById('pin-error-msg');
+      if (message) {
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
+      }
+      document.getElementById('pin-unlock-input').value = '';
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-unlock-input').focus(), 100);
+    }
+
+    function togglePinUnlockVisibility() {
+      const inp = document.getElementById('pin-unlock-input');
+      const btn = document.getElementById('pin-unlock-toggle');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Tutup' : 'Lihat';
+    }
+
+    async function handlePinUnlock(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      const pin = (document.getElementById('pin-unlock-input').value || '').trim();
+      const remember = document.getElementById('pin-remember-check').checked;
+      const errEl = document.getElementById('pin-error-msg');
+      const btn = document.getElementById('pin-submit-btn');
+
+      if (!pin) {
+        errEl.textContent = 'Masukkan PIN akses terlebih dahulu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      isSubmitting = true;
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa PIN...';
+
+      const candidate = { mode: 'proxy', url: '/api/doiku', token: pin, sourceLabel: 'Auto Proxy /api/doiku' };
+      try {
+        const data = await callApiRequest(candidate, 'getInitialData');
+        apiConfig = candidate;
+        safeStorageRemove(MANUAL_LOCAL_KEY);
+        if (remember) {
+          safeStorageSet(API_CONFIG_KEY, JSON.stringify({ mode: 'proxy', url: '/api/doiku', token: pin }));
+        }
+        const modeRadio = document.querySelector('input[name="api-mode"][value="proxy"]');
+        if (modeRadio) modeRadio.checked = true;
+        document.getElementById('api-token-input').value = remember ? pin : '';
+        updateApiModeUI();
+
+        closeModal('pin-modal');
+        appState = normalizeState(data);
+        updateEnvironmentUI();
+        renderAll();
+        showToast('Berhasil terhubung ke Google Sheets!', 'success');
+      } catch (err) {
+        errEl.textContent = err.needPin ? 'PIN akses salah. Silakan coba lagi.' : err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = 'Buka & Sinkronkan';
+      }
+    }
+
+    function cancelPinModal() {
+      closeModal('pin-modal');
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      apiConfig = null;
+      loadLocalState();
+      updateEnvironmentUI();
+      renderAll();
+      showToast('Membuka Mode Lokal. Klik status di header atau Setup & Vercel untuk memasukkan PIN.', 'info');
+    }
+
+    async function probeProxyAuto(explicitProxy = false) {
+      if (!canProbeProxy()) return 'unavailable';
+      const candidate = { mode: 'proxy', url: '/api/doiku', token: '', sourceLabel: 'Auto Proxy /api/doiku' };
+      // Tunda loader 200ms agar tidak berkedip saat dibuka di preview/static host tanpa /api/doiku
+      const loaderTimer = setTimeout(() => {
+        setLoading(true, 'Menghubungkan otomatis ke Google Sheets...');
+      }, 200);
+
+      try {
+        const data = await callApiRequest(candidate, 'getInitialData');
+        apiConfig = candidate;
+        appState = normalizeState(data);
+        return 'connected';
+      } catch (err) {
+        if (err.needPin) {
+          return 'needPin';
+        }
+        if (explicitProxy || (err.status === 500 && String(err.message || '').includes('APPS_SCRIPT_URL'))) {
+          showToast(err.message, 'error');
+        }
+        return 'unavailable';
+      } finally {
+        clearTimeout(loaderTimer);
+        setLoading(false);
+      }
+    }
+
     async function loadInitialState() {
-      if (isRemoteMode()) {
+      if (IS_GAS) {
         setLoading(true, 'Memuat data dari Google Sheets...');
         try {
-          const data = await callRemote('getInitialData');
+          const data = await callGAS('getInitialData');
           appState = normalizeState(data);
         } catch (err) {
           appState = { transactions: [], wallets: [], budgets: [] };
@@ -1785,20 +1992,75 @@ module.exports = async function handler(req, res) {
         } finally {
           setLoading(false);
         }
-      } else {
-        const saved = safeStorageGet(STORAGE_KEY);
-        if (saved) {
-          try {
-            appState = normalizeState(JSON.parse(saved));
-          } catch (err) {
-            appState = generateDemoData();
-            persistLocal();
+        updateEnvironmentUI();
+        renderAll();
+        return;
+      }
+
+      // 1. Jika user sudah pernah menghubungkan manual di perangkat ini
+      if (isApiConnected()) {
+        setLoading(true, 'Memuat data dari Google Sheets...');
+        try {
+          const data = await callApiRequest(apiConfig, 'getInitialData');
+          appState = normalizeState(data);
+          setLoading(false);
+          updateEnvironmentUI();
+          renderAll();
+          return;
+        } catch (err) {
+          setLoading(false);
+          if (err.needPin) {
+            loadLocalState();
+            updateEnvironmentUI();
+            renderAll();
+            openPinModal('PIN tersimpan tidak cocok atau telah diubah. Masukkan PIN terbaru.');
+            return;
           }
-        } else {
-          appState = generateDemoData();
-          persistLocal();
+          appState = { transactions: [], wallets: [], budgets: [] };
+          showToast('Gagal memuat data Sheets: ' + err.message, 'error');
+          updateEnvironmentUI();
+          renderAll();
+          return;
         }
       }
+
+      // 2. Jika tidak memilih putus koneksi manual, jalankan auto-connect multi-perangkat
+      const manuallyLocal = safeStorageGet(MANUAL_LOCAL_KEY) === '1';
+      if (!manuallyLocal && DEFAULT_API_CONFIG.mode !== 'local') {
+        const directDefault = getDefaultDirectConfig();
+        if (directDefault) {
+          setLoading(true, 'Memuat data dari Google Sheets...');
+          try {
+            const data = await callApiRequest(directDefault, 'getInitialData');
+            apiConfig = directDefault;
+            appState = normalizeState(data);
+            setLoading(false);
+            updateEnvironmentUI();
+            renderAll();
+            return;
+          } catch (err) {
+            setLoading(false);
+            showToast('Koneksi default gagal: ' + err.message, 'error');
+          }
+        } else if (DEFAULT_API_CONFIG.mode === 'auto' || DEFAULT_API_CONFIG.mode === 'proxy') {
+          const status = await probeProxyAuto(DEFAULT_API_CONFIG.mode === 'proxy');
+          if (status === 'connected') {
+            updateEnvironmentUI();
+            renderAll();
+            return;
+          }
+          if (status === 'needPin') {
+            loadLocalState();
+            updateEnvironmentUI();
+            renderAll();
+            openPinModal();
+            return;
+          }
+        }
+      }
+
+      // 3. Fallback ke Mode Lokal (Demo / Pratinjau)
+      loadLocalState();
       updateEnvironmentUI();
       renderAll();
     }
@@ -1815,6 +2077,7 @@ module.exports = async function handler(req, res) {
 
     function updateEnvironmentUI() {
       const badge = document.getElementById('env-badge-desktop');
+      const mobStatus = document.getElementById('env-status-mobile');
       const pill = document.getElementById('setup-status-pill');
       const apiCard = document.getElementById('vercel-api-card');
       const apiConnLabel = document.getElementById('api-conn-label');
@@ -1825,15 +2088,24 @@ module.exports = async function handler(req, res) {
       if (IS_GAS) {
         badge.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60';
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div class="min-w-0"><p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 leading-tight">Google Sheets Aktif</p><p class="text-[10px] text-emerald-600/90 dark:text-emerald-400/80 truncate">Apps Script Web App</p></div>`;
+        if (mobStatus) {
+          mobStatus.className = 'lg:hidden flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5';
+          mobStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Sheets Aktif</span>`;
+        }
         pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300';
         pill.textContent = '● Terhubung via Apps Script Web App';
         if (apiCard) apiCard.classList.add('hidden');
         if (seedBtn) seedBtn.classList.add('hidden');
         if (clearBtn) clearBtn.classList.add('hidden');
       } else if (isApiConnected()) {
-        const modeText = apiConfig.mode === 'proxy' ? 'Proxy /api/doiku' : 'API Vercel Langsung';
+        const modeText = apiConfig.sourceLabel
+          || (apiConfig.mode === 'proxy' ? 'Proxy /api/doiku' : 'API Vercel Langsung');
         badge.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60';
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div class="min-w-0"><p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 leading-tight">Google Sheets Aktif</p><p class="text-[10px] text-emerald-600/90 dark:text-emerald-400/80 truncate">${modeText}</p></div>`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><div class="min-w-0"><p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 leading-tight">Google Sheets Aktif</p><p class="text-[10px] text-emerald-600/90 dark:text-emerald-400/80 truncate">${escapeHtml(modeText)}</p></div>`;
+        if (mobStatus) {
+          mobStatus.className = 'lg:hidden flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5';
+          mobStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Sheets Aktif</span>`;
+        }
         pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300';
         pill.textContent = `● Terhubung (${modeText})`;
         if (apiCard) apiCard.classList.remove('hidden');
@@ -1847,6 +2119,10 @@ module.exports = async function handler(req, res) {
       } else {
         badge.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50';
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span><div class="min-w-0"><p class="text-[11px] font-bold text-amber-800 dark:text-amber-300 leading-tight">Mode Lokal (Demo)</p><p class="text-[10px] text-amber-600/90 dark:text-amber-400/80 truncate">Tersimpan di browser</p></div>`;
+        if (mobStatus) {
+          mobStatus.className = 'lg:hidden flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 leading-tight mt-0.5';
+          mobStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span><span>Mode Lokal • Tap untuk hubungkan</span>`;
+        }
         pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300';
         pill.textContent = '● Mode Lokal (Penyimpanan Browser)';
         if (apiCard) apiCard.classList.remove('hidden');
@@ -1908,6 +2184,7 @@ module.exports = async function handler(req, res) {
       try {
         const data = await callApiRequest(candidate, 'getInitialData');
         apiConfig = candidate;
+        safeStorageRemove(MANUAL_LOCAL_KEY);
         safeStorageSet(API_CONFIG_KEY, JSON.stringify(apiConfig));
         appState = normalizeState(data);
         updateEnvironmentUI();
@@ -1923,14 +2200,17 @@ module.exports = async function handler(req, res) {
     async function disconnectVercelApi() {
       const ok = await askConfirm(
         'Putus Koneksi API?',
-        'Aplikasi akan kembali ke mode penyimpanan lokal browser. Data Anda di Google Sheets tetap aman.',
+        'Perangkat ini akan kembali ke mode penyimpanan lokal browser. Data Anda di Google Sheets tetap aman.',
         'Putus Koneksi'
       );
       if (!ok) return;
       safeStorageRemove(API_CONFIG_KEY);
+      safeStorageSet(MANUAL_LOCAL_KEY, '1');
       apiConfig = null;
-      await loadInitialState();
-      showToast('Koneksi API diputus. Kembali ke Mode Lokal.', 'info');
+      loadLocalState();
+      updateEnvironmentUI();
+      renderAll();
+      showToast('Koneksi API diputus di perangkat ini. Kembali ke Mode Lokal.', 'info');
     }
 
     /* ============================================================
@@ -2020,7 +2300,6 @@ module.exports = async function handler(req, res) {
         badge.textContent = `Defisit ${Math.abs(savingsRate)}%`;
       }
 
-      // Render Kartu Dompet Mini di Beranda
       const wGrid = document.getElementById('dashboard-wallets-grid');
       if (appState.wallets.length === 0) {
         wGrid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">Belum ada dompet. Tambah dompet dari menu Dompet.</div>`;
@@ -2043,7 +2322,6 @@ module.exports = async function handler(req, res) {
         }).join('');
       }
 
-      // Render Transaksi Terbaru (maksimal 6 item)
       const recentEl = document.getElementById('dashboard-recent-list');
       if (monthTrx.length === 0) {
         recentEl.innerHTML = `<div class="py-10 text-center"><p class="text-3xl mb-2">🧾</p><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Belum ada transaksi di bulan ${formatMonthLabel(selectedMonth)}</p><button onclick="openTransactionModal()" class="mt-3 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">+ Catat transaksi pertama</button></div>`;
@@ -2051,7 +2329,6 @@ module.exports = async function handler(req, res) {
         recentEl.innerHTML = monthTrx.slice(0, 6).map(t => buildTransactionRowHTML(t, true)).join('');
       }
 
-      // Render Grafik (Chart.js)
       renderCashflowChart();
       renderCategoryChart(expenseByCat, expense);
     }
@@ -2438,7 +2715,7 @@ module.exports = async function handler(req, res) {
       transactions: { title: 'Riwayat Transaksi', sub: 'Cari, filter, ubah, atau ekspor catatan keuangan Anda' },
       wallets: { title: 'Dompet & Akun', sub: 'Kelola saldo tunai, rekening bank, e-wallet, dan investasi' },
       budgets: { title: 'Target Anggaran', sub: 'Batasi pengeluaran bulanan per kategori agar tetap hemat' },
-      appsscript: { title: 'Setup & Vercel', sub: 'Hubungkan DOI\'KU ke Google Sheets lewat Apps Script atau Vercel' }
+      appsscript: { title: 'Setup & Vercel', sub: 'Hubungkan DOI\'KU ke Google Sheets di semua perangkat' }
     };
 
     function switchTab(tab) {
@@ -2653,7 +2930,12 @@ module.exports = async function handler(req, res) {
           renderAll();
           showToast(id ? 'Transaksi berhasil diperbarui' : 'Transaksi berhasil disimpan ke Sheets');
         } catch (err) {
-          showToast('Gagal menyimpan: ' + err.message, 'error');
+          if (err.needPin) {
+            closeModal('trx-modal');
+            openPinModal('Sesi PIN tidak valid. Silakan masukkan PIN terbaru.');
+          } else {
+            showToast('Gagal menyimpan: ' + err.message, 'error');
+          }
         } finally {
           isSubmitting = false;
           setLoading(false);
@@ -2669,7 +2951,7 @@ module.exports = async function handler(req, res) {
         closeModal('trx-modal');
         selectedMonth = tanggal.slice(0, 7);
         renderAll();
-        showToast(id ? 'Transaksi berhasil diperbarui' : 'Transaksi berhasil dicatat');
+        showToast(id ? 'Transaksi berhasil diperbarui' : 'Transaksi berhasil dicatat (Mode Lokal)');
       }
     }
 
@@ -3022,7 +3304,6 @@ module.exports = async function handler(req, res) {
        INISIALISASI APLIKASI
        ============================================================ */
     (function init() {
-      // Tema awal (hormati preferensi tersimpan atau sistem)
       const savedTheme = safeStorageGet(THEME_KEY);
       if (savedTheme === 'dark') {
         applyTheme(true);
@@ -3032,28 +3313,25 @@ module.exports = async function handler(req, res) {
         applyTheme(true);
       }
 
-      // Status privasi nominal
       privacyMasked = safeStorageGet(PRIVACY_KEY) === '1';
       document.getElementById('eye-open-icon').classList.toggle('hidden', privacyMasked);
       document.getElementById('eye-off-icon').classList.toggle('hidden', !privacyMasked);
 
-      // Tampilkan kode Code.gs & proxy Vercel di panel Setup & Vercel
       document.getElementById('codegs-display').textContent = getCodeGsSource();
       document.getElementById('proxyjs-display').textContent = getProxyJsSource();
 
-      // Muat konfigurasi koneksi API Vercel jika sebelumnya sudah terhubung
-      apiConfig = loadApiConfig();
-      if (apiConfig) {
-        const modeRadio = document.querySelector(`input[name="api-mode"][value="${apiConfig.mode}"]`);
+      apiConfig = loadSavedApiConfig();
+      const formCfg = apiConfig || getDefaultDirectConfig();
+      if (formCfg) {
+        const modeRadio = document.querySelector(`input[name="api-mode"][value="${formCfg.mode}"]`);
         if (modeRadio) modeRadio.checked = true;
-        if (apiConfig.mode === 'direct') {
-          document.getElementById('api-url-input').value = apiConfig.url || '';
+        if (formCfg.mode === 'direct') {
+          document.getElementById('api-url-input').value = formCfg.url || '';
         }
-        document.getElementById('api-token-input').value = apiConfig.token || '';
+        document.getElementById('api-token-input').value = formCfg.token || '';
       }
       updateApiModeUI();
 
-      // Tutup modal ketika klik area luar atau tekan Escape
       ['trx-modal', 'wallet-modal', 'budget-modal', 'confirm-modal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => {
           if (e.target.id === id) {
@@ -3071,7 +3349,6 @@ module.exports = async function handler(req, res) {
         }
       });
 
-      // Muat data & render dashboard
       loadInitialState();
     })();
   </script>
